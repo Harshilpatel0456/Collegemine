@@ -1,0 +1,22 @@
+name: Deploy Photography Site to AWS S3
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  trigger-reusable-pipeline:
+    name: Trigger Reusable Deploy Engine
+    # Replace YOUR_GITHUB_USERNAME with your actual GitHub username/organization
+    uses: Harshilpatel0456/cicd-Pipeline-Dashboard/.github/workflows/central-reusable-pipeline.yml@main
+    with:
+      project_type: 'static'
+      deploy_target: 's3'
+      environment: 'production'
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
